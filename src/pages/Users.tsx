@@ -20,6 +20,8 @@ const Users = () => {
         (country.length === 0 || country[0] === user.country.value) &&
         (status.length === 0 || status[0] === 'ALL' || status[0] === user.status.value)
     );
+
+    const isFiltersDisabled = selectedDepartments.length < 3
     return (
         <div className={'flex flex-col items-center w-full p-[80px] gap-[40px]'}>
             <h1 className={`uppercase font-karla font-medium text-2xl leading-[32px] tracking-[6px] text-[#000000]`}>
@@ -36,9 +38,9 @@ const Users = () => {
                                   value={selectedDepartments} onChange={setSelectedDepartments}
                                   placeholder={'Select departments'}/>
                         <Selector selectorWidth={'220px'} options={countries}
-                                  value={country} onChange={setCountry} placeholder={'Select country'}/>
+                                  value={country} onChange={setCountry} placeholder={'Select country'} disabled={isFiltersDisabled}/>
                         <Selector selectorWidth={'220px'} options={statuses}
-                                  value={status} onChange={setStatus} placeholder={'All Statuses'}/>
+                                  value={status} onChange={setStatus} placeholder={'All Statuses'} disabled={isFiltersDisabled}/>
                         <div className={'flex justify-center items-center w-[48px] h-[48px] border border-[#C4C4C4]'}>
                             <img src={basket} alt=""/></div>
                     </div>

@@ -51,11 +51,11 @@ const Selector: FC<PropsType> = ({label, selectorWidth, placeholder = '', option
             ${disabled ? 'cursor-not-allowed text-[#C4C4C4]' : 'cursor-pointer'}
             `}>
                 <span
-                    className={`${multiple ? (value.length > 0 ? 'text-black' : '') : (selected ? 'text-black' : '' )}`}>
-                    {multiple ?
-                    (value.length > 0 ? `Selected (${value.length})` : placeholder)
-                    : (selected ? selected.name : placeholder)}
-                    </span>
+                    className={`${!disabled && (multiple ? value.length > 0 : selected) ? 'text-black' : ''}`}>
+                                 {multiple ?
+                                  (value.length > 0 ? `Selected (${value.length})` : placeholder)
+                                  : (selected ? selected.name : placeholder)}
+                </span>
                 <div className={'w-[32px] h-[32px] flex justify-center items-center'}>
                     {disabled ? <img src={arrowDisabled} alt=""/> :
                         (isOpen ? <img src={arrowUp} alt=""/> : <img src={arrowDown} alt=''/>)}
