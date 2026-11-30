@@ -1,6 +1,7 @@
 import {type FC, useState} from "react";
 import arrowDown from "../../assets/selectorArrow/arrow_down.svg";
 import arrowUp from "../../assets/selectorArrow/arrow_up.svg";
+import arrowDisabled from "../../assets/selectorArrow/arrow_disabled.svg";
 import tick from "../../assets/selectorArrow/tick.svg";
 import type {IGeneral} from "../../interfaces/IGeneral.ts";
 
@@ -12,13 +13,14 @@ type PropsType = {
     selectorWidth:string;
     placeholder?:string;
     multiple?:boolean;
+    disabled?:boolean;
 }
-const Selector: FC<PropsType> = ({label, selectorWidth, placeholder = '', options,value,onChange,multiple}) => {
+const Selector: FC<PropsType> = ({label, selectorWidth, placeholder = '', options,value,onChange,multiple,disabled}) => {
     const [isOpen,setIsOpen] = useState<boolean>(false)
     const [search,setSearch] = useState('')
 
     const filtered = options.filter(option => option.name.toLowerCase().includes(search.toLowerCase()))
-    const selected = options.find(option => option.value===value[0])
+    const selected = filtered.find(option => option.value===value[0])
 
     const selectedOptions = options.filter(option => value.includes(option.value))
     const otherOptions = options.filter(option => !value.includes(option.value))
@@ -43,10 +45,10 @@ const Selector: FC<PropsType> = ({label, selectorWidth, placeholder = '', option
              style={{width: selectorWidth}}>
             {label && <label>{label}</label>}
             <div
-                onClick={()=>{setIsOpen(!isOpen)}}
+                onClick={()=>{if(!disabled) setIsOpen(!isOpen)}}
                 className={`h-[48px] border  px-[20px] flex justify-between items-center 
-            cursor-pointer 
             ${isOpen ? 'border-[#000000]' : 'border-[#E3E8EE]'}
+            ${disabled ? 'cursor-not-allowed text-[#C4C4C4]' : 'cursor-pointer'}
             `}>
                 <span
                     className={`${multiple ? (value.length > 0 ? 'text-black' : '') : (selected ? 'text-black' : '' )}`}>
@@ -55,7 +57,8 @@ const Selector: FC<PropsType> = ({label, selectorWidth, placeholder = '', option
                     : (selected ? selected.name : placeholder)}
                     </span>
                 <div className={'w-[32px] h-[32px] flex justify-center items-center'}>
-                    {isOpen ? <img src={arrowUp} alt=""/> : <img src={arrowDown} alt=''/>}
+                    {disabled ? <img src={arrowDisabled} alt=""/> :
+                        (isOpen ? <img src={arrowUp} alt=""/> : <img src={arrowDown} alt=''/>)}
 
 
                 </div>
