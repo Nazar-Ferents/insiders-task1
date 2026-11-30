@@ -13,6 +13,9 @@ type PropsType = {
 }
 const Selector: FC<PropsType> = ({label, selectorWidth, placeholder = '', options,value,onChange}) => {
     const [isOpen,setIsOpen] = useState<boolean>(false)
+    const [search,setSearch] = useState('')
+
+    const filtered = options.filter(option => option.name.toLowerCase().includes(search.toLowerCase()))
     const selected = options.find(option => option.value===value[0])
     return (
         <div className={`relative flex flex-col gap-[4px] font-rubik text-sm font-normal leading-[20px]
@@ -35,21 +38,27 @@ const Selector: FC<PropsType> = ({label, selectorWidth, placeholder = '', option
 
             </div>
             {isOpen &&
-                      <ul className={`absolute top-full left-0 w-full max-h-[160px] overflow-y-auto bg-white border border-black 
+
+                      <div className={`absolute top-full left-0 w-full max-h-[160px] overflow-y-auto bg-white border border-black 
                       border-t-0 z-10`}>
-                          {options.map(option =>
+                          <input type="text" value={search}
+                                 onChange={(e)=>setSearch(e.target.value)}
+                              placeholder={'Search'}
+                                 className={`w-full px-[25px] py-[8px] focus:outline-none border-b border-[#E3E8EE]`}
+                          />
+                          {filtered.map(option =>
                               <li
                                   key={option.value}
-                                  onClick={()=>{onChange([option.value]); setIsOpen(false)}}
+                                  onClick={()=>{onChange([option.value]); setIsOpen(false); setSearch('')}}
                                   className={`flex justify-start items-center gap-[12px] px-[25px] py-[8px]
                                    font-rubik font-light text-sm leading-[20px] tracking-[0.2px] cursor-pointer
-                                   text-[#5E626B] hover:bg-[#C4C4C4] hover:text-[#000000]
+                                   text-[#5E626B] hover:bg-[#C4C4C4] hover:text-[#000000] 
                                   `}
                               >
                                   {option.name}
                               </li>
                           )}
-                      </ul>
+                      </div>
             }
         </div>
     );
