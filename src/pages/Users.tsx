@@ -22,6 +22,13 @@ const Users = () => {
     );
 
     const isFiltersDisabled = selectedDepartments.length < 3
+    const handleDepartmentsChange = (value: string[]) => {
+        setSelectedDepartments(value);
+        if (value.length < 3) {
+            setCountry([]);
+            setStatus([]);
+        }
+    };
     return (
         <div className={'flex flex-col items-center w-full p-[80px] gap-[40px]'}>
             <h1 className={`uppercase font-karla font-medium text-2xl leading-[32px] tracking-[6px] text-[#000000]`}>
@@ -35,7 +42,7 @@ const Users = () => {
                 <div className={'flex justify-between items-start w-full'}>
                     <div className={'flex gap-[20px] items-start'}>
                         <Selector selectorWidth={'220px'} options={departments} multiple={true}
-                                  value={selectedDepartments} onChange={setSelectedDepartments}
+                                  value={selectedDepartments} onChange={handleDepartmentsChange}
                                   placeholder={'Select departments'}/>
                         <Selector selectorWidth={'220px'} options={countries}
                                   value={country} onChange={setCountry} placeholder={'Select country'} disabled={isFiltersDisabled}/>
