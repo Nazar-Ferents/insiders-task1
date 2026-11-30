@@ -63,11 +63,12 @@ const Users = () => {
             </div>
 
             <div className={'w-full border border-[#E3E8EE]'}>
-                <div className={'grid grid-cols-4 px-[20px] py-[20px] border-b border-[#E3E8EE] font-rubik font-medium text-sm text-black'}>
+                <div className={'grid grid-cols-[1fr_1fr_1fr_1fr_40px] px-[20px] py-[20px] border-b border-[#E3E8EE] font-rubik font-medium text-sm text-black'}>
                     <span>Full Name</span>
                     <span>Department</span>
                     <span>Country</span>
                     <span>Status</span>
+                    <span></span>
 
                 </div>
                 {filteredUsers.map((user, index) => (
