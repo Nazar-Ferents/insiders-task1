@@ -14,7 +14,7 @@ const Users = () => {
     const [selectedDepartments, setSelectedDepartments] = useState<string[]>([]);
     const [country, setCountry] = useState<string[]>([]);
     const [status, setStatus] = useState<string[]>([]);
-    const {users} = useUsers();
+    const {users,setUsers} = useUsers();
     return (
         <div className={'flex flex-col items-center w-full p-[80px] gap-[40px]'}>
             <h1 className={`uppercase font-karla font-medium text-2xl leading-[32px] tracking-[6px] text-[#000000]`}>
@@ -51,11 +51,14 @@ const Users = () => {
                 </div>
                 {users.map((user, index) => (
                     <div key={index}
-                         className={'grid grid-cols-4 px-[20px] py-[28px] border-b border-[#E3E8EE] font-rubik font-light text-sm text-[#5E626B]'}>
+                         className={'grid grid-cols-[1fr_1fr_1fr_1fr_40px] px-[20px] py-[28px] border-b border-[#E3E8EE] font-rubik font-light text-sm text-[#5E626B]'}>
                         <span className={'text-black'}>{user.name}</span>
                         <span>{user.department.name}</span>
                         <span>{user.country.name}</span>
                         <span>{user.status.name}</span>
+                        <button onClick={() => setUsers(users.filter(item => item !== user))} className={'cursor-pointer'}>
+                            <img src={basket} alt="delete"/>
+                        </button>
                     </div>
                 ))}
             </div>
