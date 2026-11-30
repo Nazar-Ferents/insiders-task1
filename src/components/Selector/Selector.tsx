@@ -23,7 +23,7 @@ const Selector: FC<PropsType> = ({label, selectorWidth, placeholder = '', option
     const selected = filtered.find(option => option.value===value[0])
 
     const selectedOptions = options.filter(option => value.includes(option.value))
-    const otherOptions = options.filter(option => !value.includes(option.value))
+    const otherOptions = filtered.filter(option => !value.includes(option.value))
     const sorted = multiple ? [...selectedOptions,...otherOptions] : filtered
 
     const handleSelect = (option:IGeneral)=>{
