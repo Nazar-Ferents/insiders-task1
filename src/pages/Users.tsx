@@ -6,6 +6,7 @@ import {countries} from "../data/countries.ts";
 import {statuses} from "../data/statuses.ts";
 import basket from "../assets/selectorArrow/basket.svg";
 import Modal from "../components/Modal/Modal.tsx";
+import {useUsers} from "../hooks/useUsers.ts";
 
 
 const Users = () => {
@@ -13,6 +14,7 @@ const Users = () => {
     const [selectedDepartments, setSelectedDepartments] = useState<string[]>([]);
     const [country, setCountry] = useState<string[]>([]);
     const [status, setStatus] = useState<string[]>([]);
+    const {users} = useUsers();
     return (
         <div className={'flex flex-col items-center w-full p-[80px] gap-[40px]'}>
             <h1 className={`uppercase font-karla font-medium text-2xl leading-[32px] tracking-[6px] text-[#000000]`}>
@@ -45,8 +47,20 @@ const Users = () => {
                     <span>Department</span>
                     <span>Country</span>
                     <span>Status</span>
+
                 </div>
+                {users.map((user, index) => (
+                    <div key={index}
+                         className={'grid grid-cols-4 px-[20px] py-[28px] border-b border-[#E3E8EE] font-rubik font-light text-sm text-[#5E626B]'}>
+                        <span className={'text-black'}>{user.name}</span>
+                        <span>{user.department.name}</span>
+                        <span>{user.country.name}</span>
+                        <span>{user.status.name}</span>
+                    </div>
+                ))}
             </div>
+
+
             <Modal isOpen={isOpen} onClose={()=>setOpen(false)} />
         </div>
     );
