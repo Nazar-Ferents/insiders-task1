@@ -12,6 +12,6 @@ export const getUsers = ():IUser[] => {
 
 };
 
-export const saveUser = (users:IUser[]) => {
+export const saveUsers = (users:IUser[]) => {
     localStorage.setItem(KEY, JSON.stringify(users));
 }
