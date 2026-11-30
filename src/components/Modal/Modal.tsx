@@ -5,6 +5,8 @@ import Selector from "../Selector/Selector.tsx";
 import {departments} from "../../data/departments.ts";
 import {countries} from "../../data/countries.ts";
 import {statuses} from "../../data/statuses.ts";
+import {useUsers} from "../../hooks/useUsers.ts";
+import type {IUser} from "../../interfaces/IUser.ts";
 
 type PropsType = {
     isOpen: boolean,
@@ -15,6 +17,34 @@ const Modal:FC<PropsType> = ({isOpen,onClose}) => {
     const [department, setDepartment] = useState<string[]>([]);
     const [country, setCountry] = useState<string[]>([]);
     const [status, setStatus] = useState<string[]>([]);
+
+    const {users, setUsers} = useUsers();
+
+    const canAdd = name.trim() !== '' && department.length > 0 && country.length > 0 && status.length > 0;
+
+    const handleClose = () => {
+        setName('');
+        setDepartment([]);
+        setCountry([]);
+        setStatus([]);
+        onClose();
+    };
+
+    const handleAdd = () => {
+        const newDepartment = departments.find(item => item.value === department[0]);
+        const newCountry = countries.find(item => item.value === country[0]);
+        const newStatus = statuses.find(item => item.value === status[0]);
+        if (!newDepartment || !newCountry || !newStatus) return;
+
+        const newUser: IUser = {
+            name: name.trim(),
+            department: newDepartment,
+            country: newCountry,
+            status: newStatus,
+        };
+        setUsers([...users, newUser]);
+        handleClose();
+    };
 
 
     if(!isOpen)return null;
@@ -40,8 +70,8 @@ const Modal:FC<PropsType> = ({isOpen,onClose}) => {
                 </div>
 
                 <div className={`flex justify-end gap-[20px] w-full`}>
-                    <Button buttonWidth={'120px'} onClick={onClose}>Cancel</Button>
-                    <Button buttonWidth={'150px'} onClick={onClose}>Add</Button>
+                    <Button buttonWidth={'120px'} onClick={handleClose}>Cancel</Button>
+                    <Button buttonWidth={'150px'} onClick={handleAdd} disabled={!canAdd}>Add</Button>
                 </div>
             </div>
         </div>
