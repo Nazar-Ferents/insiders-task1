@@ -20,6 +20,10 @@ const Selector: FC<PropsType> = ({label, selectorWidth, placeholder = '', option
     const filtered = options.filter(option => option.name.toLowerCase().includes(search.toLowerCase()))
     const selected = options.find(option => option.value===value[0])
 
+    const selectedOptions = options.filter(option => value.includes(option.value))
+    const otherOptions = options.filter(option => !value.includes(option.value))
+    const sorted = multiple ? [...selectedOptions,...otherOptions] : filtered
+
     const handleSelect = (option:IGeneral)=>{
         if(multiple){
             if(value.includes(option.value)){
@@ -66,7 +70,7 @@ const Selector: FC<PropsType> = ({label, selectorWidth, placeholder = '', option
                               placeholder={'Search'}
                                  className={`w-full px-[25px] py-[8px] focus:outline-none border-b border-[#E3E8EE]`}
                           />
-                          {filtered.map(option =>
+                          {sorted.map(option =>
                               <li
                                   key={option.value}
                                   onClick={()=>{handleSelect(option)}}
