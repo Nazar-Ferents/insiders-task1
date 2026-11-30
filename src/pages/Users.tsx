@@ -1,11 +1,53 @@
+import {useState} from "react";
+import Selector from "../components/Selector/Selector.tsx";
+import Button from "../components/Button/Button.tsx";
+import {departments} from "../data/departments.ts";
+import {countries} from "../data/countries.ts";
+import {statuses} from "../data/statuses.ts";
+import basket from "../assets/selectorArrow/basket.svg";
+import Modal from "../components/Modal/Modal.tsx";
+
 
 const Users = () => {
+    const [isOpen, setOpen] = useState<boolean>(false);
+    const [selectedDepartments, setSelectedDepartments] = useState<string[]>([]);
+    const [country, setCountry] = useState<string[]>([]);
+    const [status, setStatus] = useState<string[]>([]);
     return (
-        <div className={'flex flex-col items-center w-full p-[60px]'}>
-            <h1 className={`uppercase font-karla font-medium text-2xl leading-[32px] tracking-[6px] text-[#000000]
-            `}>
+        <div className={'flex flex-col items-center w-full p-[80px] gap-[40px]'}>
+            <h1 className={`uppercase font-karla font-medium text-2xl leading-[32px] tracking-[6px] text-[#000000]`}>
                 Users
             </h1>
+
+            <div className={'flex flex-col gap-[16px] w-full'}>
+                <p className={'font-rubik font-light text-sm text-[#5E626B]'}>
+                    Please add at least 3 departments to be able to proceed next steps.
+                </p>
+                <div className={'flex justify-between items-start w-full'}>
+                    <div className={'flex gap-[20px] items-start'}>
+                        <Selector selectorWidth={'220px'} options={departments} multiple={true}
+                                  value={selectedDepartments} onChange={setSelectedDepartments}
+                                  placeholder={'Select departments'}/>
+                        <Selector selectorWidth={'220px'} options={countries}
+                                  value={country} onChange={setCountry} placeholder={'Select country'}/>
+                        <Selector selectorWidth={'220px'} options={statuses}
+                                  value={status} onChange={setStatus} placeholder={'All Statuses'}/>
+                        <div className={'flex justify-center items-center w-[48px] h-[48px] border border-[#C4C4C4]'}>
+                            <img src={basket} alt=""/></div>
+                    </div>
+                    <Button buttonWidth={'150px'} onClick={() => setOpen(true)}>Add User</Button>
+                </div>
+            </div>
+
+            <div className={'w-full border border-[#E3E8EE]'}>
+                <div className={'grid grid-cols-4 px-[20px] py-[20px] border-b border-[#E3E8EE] font-rubik font-medium text-sm text-black'}>
+                    <span>Full Name</span>
+                    <span>Department</span>
+                    <span>Country</span>
+                    <span>Status</span>
+                </div>
+            </div>
+            <Modal isOpen={isOpen} onClose={()=>setOpen(false)} />
         </div>
     );
 };
