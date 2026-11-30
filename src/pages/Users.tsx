@@ -16,7 +16,9 @@ const Users = () => {
     const [status, setStatus] = useState<string[]>([]);
     const {users,setUsers} = useUsers();
     const filteredUsers = users.filter(user =>
-        selectedDepartments.length === 0 || selectedDepartments.includes(user.department.value)
+        (selectedDepartments.length === 0 || selectedDepartments.includes(user.department.value)) &&
+        (country.length === 0 || country[0] === user.country.value) &&
+        (status.length === 0 || status[0] === 'ALL' || status[0] === user.status.value)
     );
     return (
         <div className={'flex flex-col items-center w-full p-[80px] gap-[40px]'}>
